@@ -1,1 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приветствие пользователей</title>
+  <link rel="stylesheet" href="{% static 'greeting/style.css' %}">
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Приветствие</h1>
+    <p class="desc">Введите ваше имя в форму ниже, чтобы сохранить его в базе данных.</p>
 
+    {% if greeting_name %}
+      <div class="msg msg-ok">
+        Привет, <strong>{{ greeting_name }}</strong>! Ваше имя сохранено в базе данных.
+      </div>
+    {% endif %}
+
+    {% if error_message %}
+      <div class="msg msg-err">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'index' %}" class="name-form">
+      {% csrf_token %}
+      <label for="name-field">Ваше имя:</label>
+      <input
+        type="text"
+        id="name-field"
+        name="name"
+        placeholder="Например, Павел"
+        maxlength="100"
+      >
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
